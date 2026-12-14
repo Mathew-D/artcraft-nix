@@ -29,6 +29,8 @@ nix run github:mathew-d/artcraft-nix#photocraft
 ```
 
 Each package ships the GUI and its `<app>-cli` companion.
+WordCraft's launcher selects native Wayland with `WORDCRAFT_WAYLAND=1`, avoiding
+its upstream automatic choice of X11/XWayland when `DISPLAY` is set.
 
 ## Install on NixOS
 

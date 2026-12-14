@@ -84,8 +84,15 @@ stdenv.mkDerivation {
   postFixup = ''
     for bin in $out/bin/*; do
       var="$(basename "$bin" | tr 'a-z-' 'A-Z_')_SKIP_LIB_CHECK"
+      args=()
       if grep -qa "$var" "$bin"; then
-        wrapProgram "$bin" --set-default "$var" 1
+        args+=(--set-default "$var" 1)
+      fi
+      if [ "$(basename "$bin")" = wordcraft ]; then
+        args+=(--set WORDCRAFT_WAYLAND 1)
+      fi
+      if [ "''${#args[@]}" -gt 0 ]; then
+        wrapProgram "$bin" "''${args[@]}"
       fi
     done
   '';
